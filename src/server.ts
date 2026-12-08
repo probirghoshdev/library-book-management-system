@@ -1,6 +1,7 @@
 import app from './app';
 import config from './config';
 import { pool } from './config/db';
+import { initDB } from './config/initDB';
 
 const startServer = async () => {
   try {
@@ -11,6 +12,8 @@ const startServer = async () => {
       timeZoneName: 'short',
     });
     console.log('Database connected successfully on', bdst);
+
+    await initDB();
 
     app.listen(config.port, () => {
       console.log(
