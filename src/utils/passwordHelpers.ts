@@ -6,7 +6,12 @@ const hashPassword = async (plainPassword : string ) => {
   return hashedPassword;
 }
 
+const comparePassword = async (plainPassword: string, hashedPassword: string) => {
+  return await bcrypt.compare(plainPassword, hashedPassword);
+}
+
 export const passwordHelpers = {
   hashPassword,
+  comparePassword,
 };
 
