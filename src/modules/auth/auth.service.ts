@@ -44,6 +44,13 @@ const loginUser = async (email: string, password: string) => {
     );
     return result.rows[0];
   } catch (error) {
+    if (
+      error instanceof Error &&
+      ['User not found', 'Invalid credentials'].includes(error.message)
+    ) {
+      throw error;
+    }
+
     console.error('Error logging in user:', error);
     throw new Error('Error logging in user');
   }
